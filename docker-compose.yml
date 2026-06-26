@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  cloudflare-ddns:
+    image: favonia/cloudflare-ddns:latest
+    container_name: cloudflare-ddns
+    restart: unless-stopped
+    environment:
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+      - DOMAINS=${DOMAINS:-example.com}
+      - IP4_PROVIDER=${IP4_PROVIDER:-ifconfig-ipv4}
+      - IP6_PROVIDER=${IP6_PROVIDER:-ifconfig-ipv6}
+      - PROXIED=${PROXIED:-true}
+      - UPDATE_CRON=${UPDATE_CRON:-@every 5m}
+      - TZ=${TZ:-UTC}
